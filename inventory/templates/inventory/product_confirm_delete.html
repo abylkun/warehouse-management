@@ -1,0 +1,12 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="card p-4" style="max-width: 500px; margin: 50px auto;">
+    <h4 class="fw-bold text-danger mb-3">🗑️ Удалить товар?</h4>
+    <p>Вы уверены что хотите удалить <strong>{{ product.name }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <a href="/products/" class="btn btn-secondary me-2">Отмена</a>
+        <button type="submit" class="btn btn-danger">Удалить</button>
+    </form>
+</div>
+{% endblock %}
